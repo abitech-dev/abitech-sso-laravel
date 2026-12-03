@@ -2,10 +2,10 @@
 
 ## 1. Proyecto
 
-**abitechdev/sso-laravel.** Paquete Composer que conecta una app satélite
-con su central de identidad en Laravel Passport, vía Socialite y
-`socialiteproviders/laravelpassport`. En Arsy, la central es account. Da login y auto-login, webhooks de
-cierre de sesión único y cliente servidor a servidor.
+**abitechdev/sso-laravel.** Paquete Composer que conecta una app satélite con su
+central de identidad en Laravel Passport, vía Socialite y
+`socialiteproviders/laravelpassport`. En Arsy, la central es account. Da login y
+auto-login, webhooks de cierre de sesión único y cliente servidor a servidor.
 
 - Se publica en Packagist con licencia MIT. Lo instalan
   `arsy-academy-app`, `arsy-coworker-app` y `arsy-innova-app` como
@@ -36,12 +36,12 @@ docker exec arsy_academy_app php artisan test --filter=Sso
 
 ## 3. Puertas de calidad
 
-Sin linters. La integración continua (`.github/workflows/ci.yml`) corre
-en cada push a `main`, la rama de trabajo, y en cada PR hacia ella. Busca secretos con
-gitleaks, corre la puerta 2 y `composer audit`, y luego la puerta 3
-(`composer test`) en PHP 8.2 con Laravel 12 (dependencias mínimas), 8.3
-con 12 y 13 y 8.5 con 13, con el bloqueo de avisos de Composer activo.
-Antes de entregar, estas cuatro.
+Sin linters. La integración continua (`.github/workflows/ci.yml`) corre en cada
+push a `main`, la rama de trabajo, y en cada PR hacia ella. Busca secretos con
+gitleaks, corre la puerta 2 y `composer audit`, y luego la puerta 3 (`composer
+test`) en PHP 8.2 con Laravel 12 (dependencias mínimas), 8.3 con 12 y 13 y 8.5
+con 13, con el bloqueo de avisos de Composer activo. Antes de entregar, estas
+cuatro.
 
 1. `php -l` sin errores en cada archivo tocado.
 2. `composer validate` sin avisos.
@@ -52,7 +52,7 @@ Antes de entregar, estas cuatro.
    alcanza. Corre contra el paquete del `vendor/` de academy (`^2.0`
    desde el VCS); su contenedor solo monta el repo de academy
    (`docker/compose/docker-compose.dev.yml:20`), así que un repositorio
-   `path` hacia `_composer/` no se ve dentro.
+   `path` hacia `_paquetes/` no se ve dentro.
 
 Lo que quede sin probar se declara al entregar, con el comportamiento
 concreto (p. ej. «auto-login `cookie` sin ejecutar»); no se simula una
@@ -76,19 +76,18 @@ prueba.
 
 ## 5. Configuración de Claude Code
 
-Dónde va cada pieza, `core/06`; cómo se escribe, `core/08`. Proyecto en
-**modo compartido**. `CLAUDE.md` y `.claude/` se versionan aquí para el
-equipo, y su versión vive en el repositorio privado `abitech-dev/_claude`,
-con el `stack` declarado en su `claude-sync.json`.
+Dónde va cada pieza, `core/06`; cómo se escribe, `core/08`. Proyecto en **modo
+compartido**. `CLAUDE.md` y `.claude/` se versionan aquí para el equipo.
+Dónde se guarda su versión y cómo se sincroniza, en `CLAUDE.local.md`, que no
+se versiona.
 
 - `rules/core/`,
-  `rules/tech/{testing,documentation,continuous-integration}.md`,
-  `agents/`, `hooks/*.py` y las skills son copia de la base global. Se
-  editan en `~/.claude` y llegan con `sync.py guardar global` y luego
-  `sync.py restaurar abitech-sso-laravel`.
+  `rules/tech/{testing,documentation,continuous-integration}.md`, `agents/`,
+  `hooks/*.py` y las skills son copia de la base global. No se editan aquí;
+  el cambio va a la base y llega al restaurar el proyecto.
 - Las demás de `rules/tech/` vienen de la biblioteca `stacks/`;
-  `tech/laravel-package.md` es idéntica en `abitech-payments-laravel`.
-  Se editan aquí y vuelven con `sync.py guardar abitech-sso-laravel`.
+  `tech/laravel-package.md` es idéntica en `abitech-payments-laravel`. Se
+  editan aquí y vuelven a la biblioteca al guardar el proyecto.
 - Lo propio vive en `rules/project/`, `settings.json` y
   `rule-cases.json`.
 - Una buena práctica que convenga fijar se propone como cambio en su
